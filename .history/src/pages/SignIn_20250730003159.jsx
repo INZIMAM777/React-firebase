@@ -1,0 +1,13 @@
+
+export const SignIn=()=>{
+    const [email,setEmail]=useState('');
+    const [password,setPassword]=use
+
+    return(
+        <>
+        Email: <input type="email" value={email} onChange={(e)=>setEmail(e.target.value)}/>
+        Password: <input type="password" value={password} onChange={(e)=>setPassword(e.target.value)}/>
+        
+        </>
+    )
+}

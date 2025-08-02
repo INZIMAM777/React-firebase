@@ -1,0 +1,35 @@
+import './App.css';
+// import { getDatabase, ref, set } from "firebase/database";
+import {getAuth,createUserWithEmailAndPassword} from 'firebase/auth'
+import { app } from "./utils/firebase";
+
+// const db = getDatabase(app);
+const auth=getAuth(app)
+
+export const App = () => {
+  // const putData = () => {
+  //   set(ref(db, 'users/inzimam'), {
+  //     id: 1,
+  //     name: "inzimam",
+  //     age: 21,
+  //   })
+  //   .then(() => {
+  //     alert("Data successfully written!");
+  //   })
+  //   .catch((error) => {
+  //     console.error("Error writing data: ", error);
+  //     alert("Failed to write data.");
+  //   });
+  // }
+
+  const signup=()=>{
+    
+  }
+
+  return (
+    <>
+      <h1>Hello, React and Firebase integration.</h1>
+      <button onClick={putData}>Put data</button>
+    </>
+  );
+}

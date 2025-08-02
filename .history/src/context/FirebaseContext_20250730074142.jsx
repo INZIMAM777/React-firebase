@@ -1,0 +1,15 @@
+import { createContext } from "react";
+import { getAuth, createUserWithEmailAndPassword } from 'firebase/auth';
+import { app } from '../utils/firebase';
+
+const FirebaseContext=createContext(null);
+const firebaseAuth=getAuth(app);
+const pushIn=(email,password)=>{
+    return createUserWithEmailAndPassword(firebaseAuth)
+}
+
+export const FirebaseProvider=(props)=>{
+    <FirebaseContext.Provider>
+        {props.children}
+    </FirebaseContext.Provider>
+}

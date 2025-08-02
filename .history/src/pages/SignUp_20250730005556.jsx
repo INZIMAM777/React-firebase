@@ -1,0 +1,26 @@
+import {useState} from 'react'
+import {getAuth,createUserWithEmailAndPassword} from 'firebase/auth'
+import { app } from '../utils/firebase';
+
+export const SignUp=()=>{
+    const [email,setEmail]=useState('');
+    const [password,setPassword]=useState('')
+
+    const auth=getAuth(app)
+
+    const getIn=()=>{
+        createUserWithEmailAndPassword(auth,email,password).then(console.log('success'))
+        setEmail('');
+        setPassword('');
+    }
+    return(
+        <>
+
+        <h1>Sign Up</h1>
+        <br />
+        Email: <input type="email" placeholder='Enter Your Email' value={email} onChange={(e)=>setEmail(e.target.value)}/> <br />
+        Password: <input type="password" placeholder='Enter Your Password' value={password} onChange={(e)=>setPassword(e.target.value)}/> <br />
+        <button onClick={getIn}>Submit</button>
+        </>
+    )
+}

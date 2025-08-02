@@ -1,0 +1,21 @@
+import {getFirestore,collection,addDoc} from 'firebase/firestore'
+import { app } from '../utils/firebase'
+export const FirebaseStore=()=>{
+    const firebase=getFirestore(app)
+    const addData=async()=>{
+        const result=await addDoc(collection(firebase,'car'),{
+            name:'bmw',
+            model:'s20',
+            isFast:true,
+            speed:250,
+        })
+        console.log(result)
+    }
+
+    return(<>
+        <br /><br />
+        <h1></h1>
+        <button onClick={addData}>Add Data</button>
+        <br />
+    </>)
+}

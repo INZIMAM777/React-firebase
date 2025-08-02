@@ -1,0 +1,23 @@
+import {useState} from 'react'
+import { useFirebase } from '../context/FirebaseContext'
+export const ProperFbCnt=()=>{
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+
+    const firebase=useFirebase();
+
+
+
+    return(
+        <>
+            <br /><h1>Proper Firebase setup</h1><br />
+            Email:<input type="email" placeholder="Enter Your Email" value={email} onChange={(e)=>setEmail(e.target.value)} />
+            <br />Password:<input type="password" placeholder="Enter Your Password" value={password} onChange={(e)=>setPassword(e.target.value)} />
+            <br /><button onClick={()=>{
+                firebase.pushIn(email,password);
+                firebase.putData('users'+'inzimam1',{email,password});
+                setEmail
+            }}>Post & get</button>
+        </>
+    )
+}
